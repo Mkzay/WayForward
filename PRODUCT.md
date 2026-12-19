@@ -1,7 +1,7 @@
-# CareerPath — Product Context
+# WayForward — Product Context
 
 ## Product Truth
-- **Name:** CareerPath (`Career Roadmap for Students`)
+- **Name:** WayForward (`Career Roadmap for Students`)
 - **Primary Audience:** Nigerian university undergraduates (100L–500L), SIWES/IT students, NYSC corps members, and fresh graduates — primarily browsing on Android smartphones over mobile data via campus WhatsApp shares.
 - **v1 Anchor:** University of Lagos (**UNILAG**) — **5 live starter courses** across 5 faculties (Human Kinetics & Health Education, Microbiology, Systems Engineering, Industrial Relations & Personnel Management / Employment Relations & HRM, Mass Communication) plus **21 queued (`coming_soon`) courses** across the remaining faculties.
 - **Long-Term Horizon:** Open-source, community-improved national platform spanning many Nigerian universities, where university-agnostic career roadmaps are reused via lightweight `CourseCareerBridge` mappings (`universityId`).

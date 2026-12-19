@@ -32,7 +32,7 @@ export function SiteHeader({ center, right }: SiteHeaderProps) {
                 strokeLinecap="round"
               />
             </svg>
-            <span>CareerPath</span>
+            <span>WayForward</span>
           </Link>
           {center ? (
             <div className="hidden min-w-0 items-center border-l border-[var(--border-default)] pl-4 md:flex">

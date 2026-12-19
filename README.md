@@ -1,4 +1,4 @@
-# CareerPath Nigeria
+# WayForward
 
 Open-source career roadmaps for Nigerian university students — connecting **what you study**, **your current level**, and **your interests** to realistic **Nigeria Local** and **Remote Ready** career paths with verified statutory guidance and free skill roadmaps. No login required.
 
@@ -16,7 +16,7 @@ Open-source career roadmaps for Nigerian university students — connecting **wh
 
 - **Next.js 15 (App Router, 100% static SSG)** + **React 19** + **TypeScript**
 - **Tailwind CSS 4** + **`lucide-react`** + self-hosted **`Manrope`** (`next/font/google`)
-- **State:** Browser `localStorage` (`careerpath:v1:progress`) behind `ProgressStorage` — zero backend or database required in v1
+- **State:** Browser `localStorage` (`wayforward:v1:progress`) behind `ProgressStorage` — zero backend or database required in v1
 - **Testing & CI:** Vitest (unit + catalog integrity gate), ESLint, strict TypeScript, GitHub Actions
 - **Portable hosting:** Built with zero `@vercel/*` runtime APIs so it deploys cleanly on Vercel or Cloudflare Workers/Pages
 

@@ -10,9 +10,12 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://wayforward.vercel.app"
+  ),
   title: {
-    default: "CareerPath — Career Roadmaps for Nigerian Students",
-    template: "%s | CareerPath",
+    default: "WayForward — Career Roadmaps for Nigerian Students",
+    template: "%s | WayForward",
   },
   description:
     "Discover realistic Nigerian and remote career paths from your university course, with verified statutory guidance and free skill roadmaps. Starting with UNILAG.",

@@ -1,4 +1,4 @@
-# Contributing to CareerPath Nigeria
+# Contributing to WayForward
 
 Thank you for helping Nigerian university students discover realistic, grounded career paths.
 

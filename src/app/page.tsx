@@ -36,7 +36,7 @@ export default function HomePage() {
       <footer className="border-t border-[var(--border-default)] bg-[var(--bg-surface)]">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>
-            CareerPath Nigeria — progress stays saved privately on your device.
+            WayForward — progress stays saved privately on your device.
           </p>
           <p>
             Open-source (MIT) · Built to grow across Nigerian universities.

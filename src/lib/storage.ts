@@ -1,4 +1,4 @@
-export const STORAGE_KEY = "careerpath:v1:progress";
+export const STORAGE_KEY = "wayforward:v1:progress";
 const STORAGE_VERSION = 1;
 
 interface StoragePayload {
