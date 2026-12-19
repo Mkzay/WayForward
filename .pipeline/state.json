@@ -1,0 +1,27 @@
+{
+  "stage": "deploy",
+  "override": false,
+  "maxFileLines": 400,
+  "completedStages": ["intake", "research", "journey", "painpoints-action-plan", "stack", "flow", "design", "build", "qa"],
+  "stack": {
+    "frontend": "next.js",
+    "language": "typescript",
+    "styling": "tailwind css",
+    "backend": "none (static typed modules)",
+    "database": "localStorage (ProgressStorage adapter)",
+    "hosting": "vercel (cloudflare-portable)",
+    "testing": "vitest + playwright"
+  },
+  "artifacts": {
+    "intake": "docs/superpowers/specs/2026-12-19-career-roadmap-v1-design.md",
+    "intakeSpec": "docs/superpowers/specs/2026-12-19-career-roadmap-v1-design.md",
+    "research": ".pipeline/01-research.md",
+    "journey": ".pipeline/02b-journey-map.md",
+    "painpoints": ".pipeline/02a-action-plan.md",
+    "stack": ".pipeline/03-stack-decision.md",
+    "repoMap": ".pipeline/repo-map.md",
+    "flow": ".pipeline/04-flow.md",
+    "design": ".pipeline/05-design-system.md",
+    "qa": ".pipeline/07-qa-report.md"
+  }
+}
