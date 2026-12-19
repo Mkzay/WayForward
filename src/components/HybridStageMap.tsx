@@ -1,7 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, CheckCircle2, Circle, CircleDot, GitBranch } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Circle,
+  CircleDot,
+  GitBranch,
+} from "lucide-react";
 import type { OptionalBranch, StageId } from "@/data/types";
 import type { StageSummary } from "@/lib/progress";
 
@@ -19,7 +25,9 @@ export function HybridStageMap({
   onSelectStage,
 }: HybridStageMapProps) {
   const [openBranchId, setOpenBranchId] = useState<string | null>(null);
-  const stageButtonRefs = useRef<Partial<Record<StageId, HTMLButtonElement | null>>>({});
+  const stageButtonRefs = useRef<
+    Partial<Record<StageId, HTMLButtonElement | null>>
+  >({});
 
   useEffect(() => {
     setOpenBranchId(null);
@@ -39,9 +47,9 @@ export function HybridStageMap({
   return (
     <section
       aria-label="Roadmap stage overview"
-      className="bg-dot-grid relative border-b border-[var(--border-default)]"
+      className="bg-dot-grid relative border-b border-[var(--rule-ink)]"
     >
-      <div className="mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-9 space-y-4">
+      <div className="mx-auto max-w-6xl space-y-4 px-4 py-7 sm:px-6 sm:py-9">
         <div className="relative">
           <div className="map-scroll flex snap-x snap-mandatory items-center gap-2 overflow-x-auto pb-2 pr-8 sm:gap-3 sm:pr-0">
             {summaries.map((summary, idx) => {
@@ -50,14 +58,31 @@ export function HybridStageMap({
               const isInProgress = summary.status === "in_progress";
               const stepNumber = String(idx + 1).padStart(2, "0");
 
-              const statusIcon = isDone ? (
+              const statusIcon = isActive ? (
+                isDone ? (
+                  <CheckCircle2
+                    className="h-4 w-4 shrink-0 text-[var(--signal-mint)]"
+                    aria-hidden="true"
+                  />
+                ) : isInProgress ? (
+                  <CircleDot
+                    className="h-4 w-4 shrink-0 text-[var(--signal-amber)]"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <Circle
+                    className="h-4 w-4 shrink-0 text-[var(--signal-mint)]"
+                    aria-hidden="true"
+                  />
+                )
+              ) : isDone ? (
                 <CheckCircle2
-                  className="h-4 w-4 shrink-0 text-[var(--status-done)]"
+                  className="h-4 w-4 shrink-0 text-[var(--signal-mint-ink)]"
                   aria-hidden="true"
                 />
               ) : isInProgress ? (
                 <CircleDot
-                  className="h-4 w-4 shrink-0 text-[var(--status-progress-dot)]"
+                  className="h-4 w-4 shrink-0 text-[var(--signal-amber-ink)]"
                   aria-hidden="true"
                 />
               ) : (
@@ -68,10 +93,10 @@ export function HybridStageMap({
               );
 
               const cardStyle = isActive
-                ? "border-[var(--accent-primary)] bg-[var(--accent-soft)] ring-1 ring-[var(--accent-primary)]"
+                ? "border-[var(--bg-obsidian)] bg-[var(--bg-obsidian)] text-[var(--ink-inv)]"
                 : isDone
-                  ? "border-[#BBF7D0] bg-[#F0FDF4] hover:border-[var(--status-done)]"
-                  : "border-[var(--border-default)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]";
+                  ? "border-[var(--signal-mint-ink)] bg-[var(--signal-mint-soft)] text-[var(--ink-primary)] hover:bg-[var(--bg-white)]"
+                  : "border-[var(--rule-ink)]/30 bg-[var(--bg-white)] text-[var(--ink-primary)] hover:border-[var(--rule-ink)]";
 
               return (
                 <div
@@ -85,28 +110,58 @@ export function HybridStageMap({
                     type="button"
                     aria-current={isActive ? "step" : undefined}
                     onClick={() => onSelectStage(summary.id)}
-                    className={`press-feedback flex w-[228px] items-start gap-2.5 rounded-xl border px-3.5 py-3 text-left cursor-pointer sm:w-full sm:min-w-0 ${cardStyle}`}
+                    className={`press-feedback flex w-[232px] items-start gap-2.5 border px-3.5 py-3 text-left cursor-pointer sm:w-full sm:min-w-0 ${cardStyle}`}
                   >
                     <span className="mt-0.5 shrink-0">{statusIcon}</span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-baseline justify-between gap-2">
-                        <span className="font-display truncate text-sm font-semibold text-[var(--ink-primary)]">
+                        <span
+                          className={`truncate text-sm font-bold tracking-[-0.015em] ${
+                            isActive
+                              ? "text-[var(--ink-inv)]"
+                              : "text-[var(--ink-primary)]"
+                          }`}
+                        >
                           {summary.title}
                         </span>
-                        <span className="font-display shrink-0 text-xs font-semibold text-[var(--ink-muted)] tabular-nums">
+                        <span
+                          className={`font-mono-tech shrink-0 text-[11px] font-semibold ${
+                            isActive
+                              ? "text-[var(--signal-mint)]"
+                              : "text-[var(--ink-muted)]"
+                          }`}
+                        >
                           {stepNumber}
                         </span>
                       </div>
-                      <div className="mt-0.5 flex items-center gap-1.5 whitespace-nowrap text-xs tabular-nums">
-                        <span className="text-[var(--ink-muted)]">
+                      <div className="font-mono-tech mt-1 flex items-center gap-1.5 whitespace-nowrap text-[11px]">
+                        <span
+                          className={
+                            isActive
+                              ? "text-[var(--ink-inv-secondary)]"
+                              : "text-[var(--ink-muted)]"
+                          }
+                        >
                           {summary.levelLabel}
                         </span>
                         {isInProgress ? (
-                          <span className="font-medium text-[var(--status-progress)]">
+                          <span
+                            className={`font-semibold ${
+                              isActive
+                                ? "text-[var(--signal-amber)]"
+                                : "text-[var(--signal-amber-ink)]"
+                            }`}
+                          >
                             · In progress
                           </span>
                         ) : isDone ? (
-                          <span className="font-medium text-[var(--status-done)]">
+                          <span
+                            className={`font-semibold ${
+                              isActive
+                                ? "text-[var(--signal-mint)]"
+                                : "text-[var(--signal-mint-ink)]"
+                            }`}
+                          >
                             · Done
                           </span>
                         ) : null}
@@ -118,8 +173,8 @@ export function HybridStageMap({
                     <ArrowRight
                       className={`h-4 w-4 shrink-0 transition-colors duration-200 ${
                         isDone
-                          ? "text-[var(--status-done)]"
-                          : "text-[var(--border-strong)]"
+                          ? "text-[var(--signal-mint-ink)]"
+                          : "text-[var(--ink-muted)]"
                       }`}
                       aria-hidden="true"
                     />
@@ -130,15 +185,18 @@ export function HybridStageMap({
           </div>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute right-0 top-0 bottom-2 w-8 bg-gradient-to-l from-[#f6f4ee] to-transparent sm:hidden"
+            className="pointer-events-none absolute bottom-2 right-0 top-0 w-8 bg-gradient-to-l from-[#e7e3da] to-transparent sm:hidden"
           />
         </div>
 
         {optionalBranches.length > 0 ? (
-          <div className="space-y-2 border-t border-dashed border-[var(--border-strong)]/70 pt-3">
+          <div className="space-y-2.5 border-t border-dashed border-[var(--rule-ink)]/30 pt-3">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-muted)]">
-                <GitBranch className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
+              <span className="font-mono-tech inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.04em] text-[var(--ink-secondary)]">
+                <GitBranch
+                  className="h-3.5 w-3.5 text-[var(--signal-mint-ink)]"
+                  aria-hidden="true"
+                />
                 Optional branches:
               </span>
               {optionalBranches.map((branch) => {
@@ -149,19 +207,25 @@ export function HybridStageMap({
                     type="button"
                     aria-expanded={open}
                     onClick={() => setOpenBranchId(open ? null : branch.id)}
-                    className={`press-feedback rounded-full border border-dashed px-3 py-1 text-xs font-medium cursor-pointer ${
+                    className={`press-feedback inline-flex items-center gap-1.5 border px-2.5 py-1 text-xs font-medium cursor-pointer ${
                       open
-                        ? "border-[var(--accent-primary)] bg-[var(--accent-soft)] text-[var(--accent-primary)]"
-                        : "border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--accent-primary)] hover:text-[var(--ink-primary)]"
+                        ? "border-[var(--bg-obsidian)] bg-[var(--bg-obsidian)] text-[var(--ink-inv)]"
+                        : "border-dashed border-[var(--rule-ink)]/45 bg-[var(--bg-white)] text-[var(--ink-primary)] hover:border-[var(--rule-ink)]"
                     }`}
                   >
+                    {open ? (
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 bg-[var(--signal-amber)]"
+                      />
+                    ) : null}
                     {branch.label}
                   </button>
                 );
               })}
             </div>
             {selectedBranch ? (
-              <p className="max-w-2xl rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+              <p className="max-w-2xl border border-[var(--rule-ink)] bg-[var(--bg-white)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
                 <span className="font-semibold text-[var(--ink-primary)]">
                   {selectedBranch.label}:{" "}
                 </span>

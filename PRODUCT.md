@@ -17,8 +17,8 @@
 - No `@vercel/*` runtime APIs (Cloudflare-portable Next.js App Router).
 - No volatile hardcoded Naira/USD fee figures; always distinguish `Free` vs `Low-cost`.
 
-## Visual Direction (Approved Option 3 Mockup)
-- **Mode:** Operate / Read (high scanability, grounded calm confidence, mobile-data light).
-- **World:** Editorial-clean academic-career workspace — warm off-white canvas (`#FAF9F6`), crisp white cards (`#FFFFFF`), thin single-pixel borders (`#E5E7EB`), deep slate ink (`#0F172A`), muted slate secondary ink (`#64748B`), forest-emerald primary accent (`#0F766E` / `#15803D`), warm amber in-progress state (`#D97706`), dot-grid surface strictly inside the top horizontal stage map strip.
-- **Typography:** `Manrope` (self-hosted via `next/font/google`) with tabular numerals for counts and completion percentages.
+## Visual Direction (Iteration 02 — Architectural Atlas)
+- **Mode:** Operate / Read (Studio-Editorial Architectural, mobile-data light).
+- **World:** Warm architectural paper (`#EFECE5`) alternating with full-bleed obsidian dark bands (`#111312`), sharp `0px` edges, contiguous `1px` hairline grids, signal mint (`#3EE88A` on dark / `#0B6B3A` on light), signal amber (`#F59E0B` on dark / `#B45309` on light), and dot-grid surface strictly inside the top horizontal stage map strip. See [`DESIGN.md`](./DESIGN.md).
+- **Typography:** `Schibsted Grotesk` (`400–800`) paired with `Azeret Mono` (`400–600`, tabular numerals for counts, indices, and completion percentages), self-hosted via `next/font/google`.
 - **Iconography:** `lucide-react` single-stroke icons; no emoji or Unicode stand-ins.

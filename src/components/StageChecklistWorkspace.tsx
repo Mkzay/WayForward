@@ -34,7 +34,7 @@ function ResourceIcon({ type }: { type: ResourceLink["type"] }) {
   if (type === "course") {
     return (
       <GraduationCap
-        className="h-4 w-4 shrink-0 text-[var(--accent-primary)]"
+        className="h-4 w-4 shrink-0 text-[var(--signal-mint-ink)]"
         aria-hidden="true"
       />
     );
@@ -42,7 +42,7 @@ function ResourceIcon({ type }: { type: ResourceLink["type"] }) {
   if (type === "cert") {
     return (
       <Award
-        className="h-4 w-4 shrink-0 text-[var(--status-progress)]"
+        className="h-4 w-4 shrink-0 text-[var(--signal-amber-ink)]"
         aria-hidden="true"
       />
     );
@@ -50,14 +50,14 @@ function ResourceIcon({ type }: { type: ResourceLink["type"] }) {
   if (type === "community") {
     return (
       <Users
-        className="h-4 w-4 shrink-0 text-[var(--accent-primary)]"
+        className="h-4 w-4 shrink-0 text-[var(--signal-mint-ink)]"
         aria-hidden="true"
       />
     );
   }
   return (
     <BookOpen
-      className="h-4 w-4 shrink-0 text-[var(--accent-primary)]"
+      className="h-4 w-4 shrink-0 text-[var(--signal-mint-ink)]"
       aria-hidden="true"
     />
   );
@@ -81,22 +81,22 @@ export function StageChecklistWorkspace({
       : 0;
 
   return (
-    <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:px-6 sm:py-10 lg:grid-cols-12">
+    <div className="mx-auto grid max-w-6xl items-start gap-6 px-4 py-8 sm:px-6 sm:py-10 lg:grid-cols-12">
       {/* Left column: Active Stage Checklist */}
       <section
         aria-label={`${stage.title} checklist`}
-        className="overflow-hidden rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] lg:col-span-7"
+        className="border border-[var(--rule-ink)] bg-[var(--bg-white)] lg:col-span-7"
       >
-        <div className="border-b border-[var(--border-default)] px-5 py-4 space-y-3">
+        <div className="space-y-3 border-b border-[var(--rule-ink)]/20 px-5 py-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-[var(--ink-primary)]">
+            <h2 className="text-xl font-bold tracking-[-0.025em] text-[var(--ink-primary)]">
               {stage.title}
-              <span className="ml-2 font-sans text-sm font-normal text-[var(--ink-muted)]">
+              <span className="font-mono-tech ml-2 text-xs font-normal uppercase tracking-[0.04em] text-[var(--ink-muted)]">
                 {stage.levelLabel}
               </span>
             </h2>
-            <span className="text-xs font-medium text-[var(--ink-secondary)] tabular-nums">
-              {stageProgress.completed} of {stageProgress.total} skills completed
+            <span className="font-mono-tech text-[11px] uppercase tracking-[0.04em] text-[var(--ink-secondary)]">
+              {stageProgress.completed} of {stageProgress.total} completed
             </span>
           </div>
 
@@ -106,16 +106,16 @@ export function StageChecklistWorkspace({
             aria-valuemin={0}
             aria-valuemax={100}
             aria-label={`${stage.title} completion`}
-            className="h-2 w-full overflow-hidden rounded-full bg-[var(--bg-subtle)]"
+            className="h-[3px] w-full overflow-hidden bg-[var(--bg-paper)]"
           >
             <div
-              className="progress-fill h-full w-full rounded-full bg-[var(--accent-primary)]"
+              className="progress-fill h-full w-full bg-[var(--signal-mint-ink)]"
               style={{ transform: `scaleX(${stagePercent / 100})` }}
             />
           </div>
         </div>
 
-        <ul className="divide-y divide-[var(--border-default)]">
+        <ul className="divide-y divide-[var(--rule-light)]">
           {stage.skills.map((skill) => {
             const checked = checkedIds.has(skill.id);
             const noteId = `skill-note-${skill.id}`;
@@ -125,7 +125,7 @@ export function StageChecklistWorkspace({
                   className={`flex cursor-pointer items-start gap-3.5 px-5 py-4 transition-colors duration-150 ${
                     checked
                       ? "bg-[var(--bg-checked-row)]"
-                      : "hover:bg-[var(--bg-canvas)]"
+                      : "hover:bg-[var(--bg-surface)]"
                   }`}
                 >
                   <span className="relative mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center">
@@ -137,20 +137,24 @@ export function StageChecklistWorkspace({
                       className="peer sr-only"
                     />
                     <span
-                      className={`press-feedback flex h-5 w-5 items-center justify-center rounded-md border peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--accent-primary)] ${
+                      className={`press-feedback flex h-5 w-5 items-center justify-center border peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--signal-mint-ink)] ${
                         checked
-                          ? "border-[var(--status-done)] bg-[var(--status-done)] text-white"
-                          : "border-[var(--border-strong)] bg-[var(--bg-surface)]"
+                          ? "border-[var(--signal-mint-ink)] bg-[var(--signal-mint-ink)] text-white"
+                          : "border-[var(--rule-ink)]/45 bg-[var(--bg-white)]"
                       }`}
                     >
                       {checked ? (
-                        <Check className="h-3.5 w-3.5" strokeWidth={2.75} aria-hidden="true" />
+                        <Check
+                          className="h-3.5 w-3.5"
+                          strokeWidth={2.75}
+                          aria-hidden="true"
+                        />
                       ) : null}
                     </span>
                   </span>
                   <div className="min-w-0 flex-1 space-y-1">
                     <div
-                      className={`text-sm font-medium leading-snug ${
+                      className={`text-sm font-semibold leading-snug ${
                         checked
                           ? "text-[var(--ink-muted)] line-through"
                           : "text-[var(--ink-primary)]"
@@ -171,25 +175,27 @@ export function StageChecklistWorkspace({
           })}
         </ul>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-default)] bg-[var(--bg-canvas)]/60 px-5 py-3 text-xs text-[var(--ink-muted)]">
-          <span>Saved automatically on this device</span>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--rule-light)] bg-[var(--bg-surface)] px-5 py-3 text-xs text-[var(--ink-muted)]">
+          <span className="font-mono-tech text-[11px] uppercase tracking-[0.03em]">
+            Saved automatically on this device
+          </span>
           {hasAnyRoadmapProgress ? (
             confirmingReset ? (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-3">
                 <button
                   type="button"
                   onClick={() => {
                     onResetRoadmap();
                     setConfirmingReset(false);
                   }}
-                  className="font-semibold text-[var(--status-progress)] hover:underline cursor-pointer"
+                  className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.03em] text-[var(--signal-amber-ink)] hover:underline cursor-pointer"
                 >
                   Confirm reset
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmingReset(false)}
-                  className="text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer"
+                  className="font-mono-tech text-[11px] uppercase tracking-[0.03em] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -198,7 +204,7 @@ export function StageChecklistWorkspace({
               <button
                 type="button"
                 onClick={() => setConfirmingReset(true)}
-                className="inline-flex items-center gap-1 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer"
+                className="font-mono-tech inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.03em] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer"
               >
                 <RotateCcw className="h-3 w-3" aria-hidden="true" />
                 Reset progress
@@ -209,9 +215,9 @@ export function StageChecklistWorkspace({
       </section>
 
       {/* Right column: Nigeria & Remote Context + Free Resources */}
-      <aside className="space-y-4 lg:col-span-5">
-        <div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 space-y-3.5">
-          <h3 className="font-display text-base font-semibold tracking-[-0.015em] text-[var(--ink-primary)]">
+      <aside className="space-y-5 lg:col-span-5">
+        <div className="space-y-4 border border-[var(--rule-ink)] bg-[var(--bg-surface)] p-5">
+          <h3 className="text-base font-bold tracking-[-0.02em] text-[var(--ink-primary)]">
             Nigeria &amp; Remote Context
           </h3>
           <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
@@ -219,13 +225,13 @@ export function StageChecklistWorkspace({
           </p>
 
           {bridgeCourse && bridge ? (
-            <div className="flex items-start gap-2.5 rounded-lg bg-[var(--accent-soft)] px-3.5 py-3 text-xs leading-relaxed text-[var(--ink-secondary)]">
+            <div className="flex items-start gap-2.5 bg-[var(--bg-obsidian)] p-4 text-xs leading-relaxed text-[var(--ink-inv-secondary)]">
               <Compass
-                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-primary)]"
+                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--signal-mint)]"
                 aria-hidden="true"
               />
               <div>
-                <span className="font-semibold text-[var(--accent-primary)]">
+                <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.03em] text-[var(--signal-mint)]">
                   From {bridgeCourse.name}:{" "}
                 </span>
                 {bridge.degreeAngle}
@@ -237,7 +243,7 @@ export function StageChecklistWorkspace({
             {stage.marketHighlights.map((highlight) => (
               <span
                 key={highlight}
-                className="rounded-full bg-[var(--bg-band)] px-2.5 py-1 text-xs font-medium text-[var(--ink-primary)]"
+                className="border border-[var(--rule-light)] bg-[var(--bg-paper)] px-2.5 py-1 text-xs font-medium text-[var(--ink-primary)]"
               >
                 {highlight}
               </span>
@@ -245,35 +251,40 @@ export function StageChecklistWorkspace({
           </div>
         </div>
 
-        <div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 space-y-3">
-          <h3 className="font-display text-base font-semibold tracking-[-0.015em] text-[var(--ink-primary)]">
+        <div className="space-y-3 border border-[var(--rule-ink)] bg-[var(--bg-white)] p-5">
+          <h3 className="text-base font-bold tracking-[-0.02em] text-[var(--ink-primary)]">
             Free Resources
           </h3>
-          <ul className="divide-y divide-[var(--border-default)]">
+          <ul className="divide-y divide-[var(--rule-light)]">
             {stage.resources.map((resource) => (
               <li key={`${resource.url}-${resource.title}`}>
                 <a
                   href={resource.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between gap-3 py-3 text-sm transition-colors duration-150 hover:text-[var(--accent-primary)]"
+                  className="group flex items-center justify-between gap-3 py-3 text-sm transition-colors duration-150 hover:text-[var(--signal-mint-ink)]"
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
                     <ResourceIcon type={resource.type} />
                     <div className="min-w-0">
-                      <div className="break-words font-medium leading-snug text-[var(--ink-primary)] group-hover:text-[var(--accent-primary)]">
+                      <div className="break-words font-semibold leading-snug text-[var(--ink-primary)] group-hover:text-[var(--signal-mint-ink)]">
                         {resource.title}
                       </div>
-                      <div className="mt-0.5 flex items-center gap-1.5 text-xs">
-                        <span className="capitalize text-[var(--ink-muted)]">
+                      <div className="font-mono-tech mt-0.5 flex items-center gap-1.5 text-[10px] uppercase tracking-[0.04em]">
+                        <span className="text-[var(--ink-muted)]">
                           {resource.type}
                         </span>
-                        <span aria-hidden="true" className="text-[var(--border-strong)]">·</span>
+                        <span
+                          aria-hidden="true"
+                          className="text-[var(--rule-light)]"
+                        >
+                          ·
+                        </span>
                         <span
                           className={
                             resource.cost === "free"
-                              ? "font-semibold text-[var(--status-done)]"
-                              : "font-semibold text-[var(--status-progress)]"
+                              ? "font-semibold text-[var(--signal-mint-ink)]"
+                              : "font-semibold text-[var(--signal-amber-ink)]"
                           }
                         >
                           {resource.cost === "free" ? "Free" : "Low-cost"}
@@ -282,7 +293,7 @@ export function StageChecklistWorkspace({
                     </div>
                   </div>
                   <ExternalLink
-                    className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)] group-hover:text-[var(--accent-primary)]"
+                    className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)] group-hover:text-[var(--signal-mint-ink)]"
                     aria-hidden="true"
                   />
                 </a>

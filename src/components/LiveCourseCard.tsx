@@ -8,6 +8,7 @@ interface LiveCourseCardProps {
   href: string;
   pathCount: number;
   careerPreviews: string[];
+  index?: number;
   featured?: boolean;
 }
 
@@ -17,66 +18,83 @@ export function LiveCourseCard({
   href,
   pathCount,
   careerPreviews,
-  featured = false,
+  index,
 }: LiveCourseCardProps) {
-  const shownPreviews = careerPreviews.slice(0, featured ? 3 : 2);
+  const shownPreviews = careerPreviews.slice(0, 3);
   const remaining = Math.max(0, careerPreviews.length - shownPreviews.length);
+  const indexLabel =
+    typeof index === "number" ? String(index).padStart(2, "0") : null;
 
   return (
     <Link
       href={href}
-      className={`hover-nudge flex h-full flex-col justify-between rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 transition-colors duration-150 hover:border-[var(--accent-primary)] sm:p-6 ${
-        featured ? "md:col-span-3" : "md:col-span-2"
-      }`}
+      className="group hover-nudge focus-on-dark block border-t border-[var(--rule-dark)] bg-[var(--bg-obsidian)] transition-colors duration-150 hover:bg-[var(--bg-obsidian-elev)]"
     >
-      <div className="space-y-3">
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="font-display text-lg font-semibold leading-snug tracking-[-0.02em] text-[var(--ink-primary)] sm:text-[19px]">
-            {course.name}
-          </h3>
-          <span className="shrink-0 rounded-full bg-[var(--status-done-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--status-done)]">
+      <div className="grid grid-cols-1 gap-4 px-4 py-6 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-6 lg:py-7">
+        {/* Index + live indicator */}
+        <div className="flex items-center gap-3 lg:col-span-1 lg:flex-col lg:items-start lg:gap-1.5">
+          {indexLabel ? (
+            <span className="font-mono-tech text-xs font-semibold text-[var(--ink-inv-muted)]">
+              {indexLabel}
+            </span>
+          ) : null}
+          <span className="font-mono-tech inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.05em] text-[var(--signal-mint)]">
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 bg-[var(--signal-mint)]"
+            />
             Live
           </span>
         </div>
 
-        <p className="text-xs font-medium text-[var(--ink-muted)] tabular-nums">
-          {faculty.name} · {course.degreeLabel} ({course.durationYears} yrs)
-        </p>
+        {/* Title + spec */}
+        <div className="min-w-0 space-y-1.5 lg:col-span-4">
+          <h3 className="text-[22px] font-bold leading-[1.12] tracking-[-0.03em] text-[var(--ink-inv)] transition-colors duration-150 group-hover:text-[var(--signal-mint)] sm:text-[24px]">
+            {course.name}
+          </h3>
+          <p className="font-mono-tech text-[11px] uppercase tracking-[0.03em] text-[var(--ink-inv-muted)]">
+            {faculty.name} · {course.degreeLabel} · {course.durationYears} yrs
+          </p>
+        </div>
 
-        <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
-          {course.summary}
-        </p>
+        {/* Summary + path previews */}
+        <div className="min-w-0 space-y-3 lg:col-span-5">
+          <p className="text-sm leading-relaxed text-[var(--ink-inv-secondary)]">
+            {course.summary}
+          </p>
+          {shownPreviews.length > 0 ? (
+            <div className="flex flex-wrap gap-1.5">
+              {shownPreviews.map((title) => (
+                <span
+                  key={title}
+                  className="border border-[var(--rule-dark)] bg-[#141716] px-2.5 py-1 text-xs text-[var(--ink-inv)]"
+                >
+                  {title}
+                </span>
+              ))}
+              {remaining > 0 ? (
+                <span className="font-mono-tech border border-[var(--rule-dark)] bg-[var(--bg-obsidian)] px-2 py-1 text-[11px] text-[var(--ink-inv-muted)]">
+                  +{remaining} more
+                </span>
+              ) : null}
+            </div>
+          ) : null}
+        </div>
 
-        {shownPreviews.length > 0 ? (
-          <div className="flex flex-wrap gap-1.5 pt-1">
-            {shownPreviews.map((title) => (
-              <span
-                key={title}
-                className="rounded-full bg-[var(--bg-band)] px-2.5 py-1 text-xs font-medium text-[var(--ink-primary)]"
-              >
-                {title}
-              </span>
-            ))}
-            {remaining > 0 ? (
-              <span className="rounded-full bg-[var(--bg-subtle)] px-2.5 py-1 text-xs font-medium text-[var(--ink-muted)] tabular-nums">
-                +{remaining} more
-              </span>
-            ) : null}
-          </div>
-        ) : null}
-      </div>
-
-      <div className="mt-5 flex items-center justify-between border-t border-[var(--border-default)] pt-3.5 text-xs">
-        <span className="font-medium text-[var(--ink-muted)] tabular-nums">
-          {pathCount} career {pathCount === 1 ? "path" : "paths"} · Free resources
-        </span>
-        <span className="inline-flex items-center gap-1 font-semibold text-[var(--accent-primary)]">
-          Explore paths
-          <ArrowRight
-            className="hover-nudge-icon h-3.5 w-3.5"
-            aria-hidden="true"
-          />
-        </span>
+        {/* Split action */}
+        <div className="flex items-center lg:col-span-2 lg:justify-end">
+          <span className="inline-flex items-stretch">
+            <span className="font-mono-tech inline-flex items-center border border-[var(--rule-dark)] bg-[var(--bg-obsidian)] px-3 py-2 text-[11px] uppercase tracking-[0.04em] text-[var(--ink-inv)] transition-colors duration-150 group-hover:border-[var(--signal-mint)]">
+              {pathCount} {pathCount === 1 ? "path" : "paths"}
+            </span>
+            <span className="inline-flex h-9 w-9 items-center justify-center border border-l-0 border-[var(--rule-dark)] bg-[var(--bg-obsidian-elev)] text-[var(--ink-inv)] transition-colors duration-150 group-hover:border-[var(--signal-mint)] group-hover:bg-[var(--signal-mint)] group-hover:text-[var(--bg-obsidian)]">
+              <ArrowRight
+                className="hover-nudge-icon h-4 w-4"
+                aria-hidden="true"
+              />
+            </span>
+          </span>
+        </div>
       </div>
     </Link>
   );

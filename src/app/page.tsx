@@ -27,7 +27,7 @@ export default function HomePage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)]">
+    <div className="flex min-h-screen flex-col bg-[var(--bg-paper)]">
       <SiteHeader />
 
       <main className="flex-1">
@@ -38,13 +38,13 @@ export default function HomePage() {
         />
       </main>
 
-      <footer className="border-t border-[var(--border-default)] bg-[var(--bg-surface)]">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p>
+      <footer className="border-t border-[var(--rule-dark)] bg-[var(--bg-obsidian)] text-[var(--ink-inv-secondary)]">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <p className="text-xs">
             WayForward — progress stays saved privately on your device.
           </p>
-          <p>
-            Open-source (MIT) · Built to grow across Nigerian universities.
+          <p className="font-mono-tech text-[11px] uppercase tracking-[0.04em] text-[var(--ink-inv-muted)]">
+            Open-source (MIT) · Built to grow across Nigerian universities
           </p>
         </div>
       </footer>

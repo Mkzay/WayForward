@@ -153,40 +153,43 @@ export function HybridRoadmapView({
   const backLabel = bridgeCourse ? bridgeCourse.name : "All UNILAG departments";
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)]">
+    <div className="flex min-h-screen flex-col bg-[var(--bg-paper)]">
       <SiteHeader
         center={
-          <div className="flex min-w-0 items-center gap-1.5 text-xs text-[var(--ink-muted)]">
+          <div className="font-mono-tech flex min-w-0 items-center gap-1.5 text-[11px] uppercase tracking-[0.03em] text-[var(--ink-inv-muted)]">
             {bridgeCourse ? (
               <>
                 <Link
                   href={backHref}
-                  className="truncate hover:text-[var(--ink-primary)]"
+                  className="truncate hover:text-[var(--signal-mint)]"
                 >
                   UNILAG · {bridgeCourse.name}
                 </Link>
                 <span aria-hidden="true">/</span>
               </>
             ) : null}
-            <span className="truncate font-medium text-[var(--ink-primary)]">
+            <span className="truncate text-[var(--ink-inv)]">
               {roadmap.title}
             </span>
           </div>
         }
         right={
           <div className="flex items-center gap-2">
-            <span className="rounded-full bg-[var(--status-done-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--status-done)] tabular-nums">
+            <span className="font-mono-tech bg-[var(--signal-mint)] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.04em] text-[var(--bg-obsidian)]">
               {progress.percent}% Done
             </span>
             <button
               type="button"
               onClick={handleCopyLink}
               aria-label={copied ? "Link copied" : "Copy shareable link"}
-              className="press-feedback inline-flex items-center gap-1.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] cursor-pointer"
+              className="press-feedback font-mono-tech inline-flex items-center gap-1.5 border border-[var(--rule-dark)] bg-[var(--bg-obsidian-elev)] px-2.5 py-1 text-[11px] uppercase tracking-[0.04em] text-[var(--ink-inv)] hover:border-[var(--signal-mint)] cursor-pointer"
             >
               {copied ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-[var(--status-done)]" aria-hidden="true" />
+                  <Check
+                    className="h-3.5 w-3.5 text-[var(--signal-mint)]"
+                    aria-hidden="true"
+                  />
                   <span className="sr-only sm:not-sr-only">Copied</span>
                 </>
               ) : (
@@ -201,25 +204,25 @@ export function HybridRoadmapView({
       />
 
       <main className="flex-1">
-        <div className="border-b border-[var(--border-default)] bg-[var(--bg-band)]">
-          <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 sm:flex-row sm:items-end sm:justify-between sm:px-6">
-            <div className="max-w-2xl space-y-2">
+        <div className="focus-on-dark border-b border-[var(--rule-ink)] bg-[var(--bg-obsidian)] text-[var(--ink-inv)]">
+          <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-end sm:justify-between sm:px-6">
+            <div className="max-w-2xl space-y-3">
               <Link
                 href={backHref}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                className="font-mono-tech inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.04em] text-[var(--ink-inv-secondary)] transition-colors hover:text-[var(--signal-mint)]"
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 {backLabel}
               </Link>
-              <h1 className="font-display text-balance text-2xl font-bold tracking-[-0.03em] text-[var(--ink-primary)] sm:text-[32px]">
+              <h1 className="text-balance text-[26px] font-extrabold leading-[1.06] tracking-[-0.035em] text-[var(--ink-inv)] sm:text-[36px]">
                 {roadmap.title}
               </h1>
-              <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
+              <p className="text-sm leading-relaxed text-[var(--ink-inv-secondary)]">
                 {roadmap.summary}
               </p>
             </div>
             <div className="shrink-0">
-              <MarketBadges tags={roadmap.marketTags} />
+              <MarketBadges tags={roadmap.marketTags} variant="dark" />
             </div>
           </div>
         </div>

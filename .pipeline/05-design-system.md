@@ -1,61 +1,25 @@
-# Stage 5 Design System — CareerPath (Option 3 Hybrid View)
+# Stage 5 Design System — WayForward (Architectural Atlas)
 
 **Date:** 2026-12-19  
-**Mode:** Operate / Read (mobile-first, warm editorial-clean light UI)  
-**Approved Visual Reference:** Option 3 Hybrid View (`option_3_hybrid_view_1797675781702.jpg`)
+**Revision:** Iteration 02 — Replaced generic rounded-card SaaS UI with the **Architectural Atlas** studio-editorial system inspired by the 7 user-provided reference sites.  
+**Canonical Root Doc:** See [`DESIGN.md`](../DESIGN.md) for the full token table, typography scale, and polarity rules.
 
 ---
 
-## 1. Color Tokens (`src/app/globals.css`)
+## 1. Quick Token Summary (`src/app/globals.css`)
+- **Light Polarity:** `--bg-paper: #EFECE5`, `--bg-surface: #F8F6F1`, `--bg-white: #FFFFFF`, `--bg-checked-row: #EFFAF3`, `--rule-light: #D5D0C5`, `--rule-ink: #111312`.
+- **Obsidian Polarity:** `--bg-obsidian: #111312`, `--bg-obsidian-elev: #181C1A`, `--rule-dark: #272B29`, `--ink-inv: #F4F2EC`, `--ink-inv-secondary: #A8AFA9`, `--ink-inv-muted: #88918C`.
+- **Signals:** `--signal-mint: #3EE88A` (dark), `--signal-mint-ink: #0B6B3A` (light), `--signal-mint-soft: #E5F8EC`, `--signal-amber: #F59E0B` (dark), `--signal-amber-ink: #B45309` (light), `--signal-amber-soft: #FEF3C7`.
 
-```css
---bg-canvas: #FAF9F6;          /* Warm off-white page ground */
---bg-surface: #FFFFFF;         /* Crisp card & header surface */
---bg-band: #F3EFE6;            /* Warm stone tonal section band */
---bg-subtle: #F3F2EE;          /* Quiet neutral chip / hover surface */
---bg-checked-row: #F4FBF7;     /* Soft mint tint for completed checklist rows */
---bg-hero: #064E3B;            /* Deep forest-emerald hero band (Home / only) */
---bg-hero-deep: #053B2E;       /* Deep forest gradient floor */
---border-default: #E5E7EB;     /* Single-pixel hairline elevation */
---border-strong: #CBD5E1;      /* Dashed optional branches & focus tracks */
+## 2. Typography
+- **Display & UI Sans:** `Schibsted Grotesk` (`400–800`, `--font-sans`) via `next/font/google`.
+- **Coordinates & Telemetry:** `Azeret Mono` (`400–600`, `--font-mono`, `.font-mono-tech` with `tabular-nums`).
 
---ink-primary: #0F172A;        /* Deep slate headings & active text */
---ink-secondary: #475569;      /* Body copy (>= 4.5:1 on white/canvas) */
---ink-muted: #64748B;          /* Metadata & helper labels */
---ink-on-hero: #FAF8F4;        /* Crisp warm ivory text on deep emerald */
---ink-on-hero-muted: #D1FAE5;  /* Soft mint secondary text on deep emerald */
-
---accent-primary: #0F766E;     /* Forest-teal brand, active border, primary CTA */
---accent-primary-hover: #115E59;
---accent-soft: #ECFDF5;        /* Active node & bridge callout tint */
---accent-border: #99F6E4;      /* Subtle mint border on context highlights */
-
---status-done: #15803D;        /* Completed checkmark & Done badge */
---status-done-soft: #DCFCE7;
---status-progress: #B45309;    /* Accessible amber text (>= 4.5:1 on soft tint) */
---status-progress-dot: #D97706;
---status-progress-soft: #FEF3C7;
-```
-
-## 2. Typography & Scale
-- **Display Font:** `Bricolage Grotesque` (`weights: ["600", "700"]`) via `next/font/google` (`--font-display`, class `.font-display`) for wordmark, H1/H2 headings, and rank indices.
-- **Body / UI Font:** `Manrope` (`weights: ["400", "500", "600", "700"]`) loaded once via `next/font/google` in `src/app/layout.tsx` (`--font-manrope`).
-- **Display / Page H1:** `1.75rem–2.25rem` (`28px–36px`), `font-semibold`/`font-bold`, `tracking-[-0.025em]`, `leading-[1.15]`, `text-balance`.
-- **Section H2:** `1.125rem–1.25rem`, `font-semibold`, `tracking-[-0.015em]`.
-- **Body:** `0.9375rem` (`15px`) / `0.875rem` (`14px`) compact rows, `leading-relaxed`, measure constrained to `65–72ch`.
-- **Metadata / Pills:** `0.75rem` (`12px`) minimum across the entire app.
-- **Numerals:** `tabular-nums` on every percentage, stage counter (`1 of 4`), and skill counter (`3/12`).
-
-## 3. Surfaces, Radii & Browser Chrome
-- **Elevation declared once:** Crisp `1px solid var(--border-default)` on cards — zero ghost combos of border + wide drop shadow.
-- **Radii:** Cards `12px` (`rounded-xl`), interactive rows & inputs `10px` (`rounded-lg`), small status/tag/branch chips `9999px` (`rounded-full`).
-- **Dot-grid background:** Strictly reserved for the upper `HybridStageMap` canvas (`radial-gradient(#D6D3CD 1px, transparent 1px)` at `18px 18px` over `#F6F5F0`), never across the whole page.
-- **Browser surfaces:** Styled `::selection` (emerald soft tint + `#0F172A`), `caret-color: #0F766E`, crisp `:focus-visible` ring (`2px solid #0F766E`, `outline-offset: 2px`), custom subtle horizontal scrollbar on the mobile map strip.
-
-## 4. Non-Negotiable Craft Floor Rules
-- Zero eyebrow / kicker labels above headings.
-- Zero nested cards (use spacing and `1px` dividers inside cards instead of wrapping boxes inside boxes).
-- Zero `border-left` / `border-right` thicker than `1px` on cards, callouts, or list items.
-- Zero Unicode glyphs or emojis standing in for UI icons — use `lucide-react` single-stroke icons consistently.
+## 3. Non-Negotiable Craft Floor Rules
+- Sharp `0px` architectural geometry (`rounded-none`) and contiguous `1px` hairline grids.
+- Zero eyebrow / kicker labels above `<h1>` or `<h2>` headings.
+- Zero nested cards, zero thick one-sided borders, zero gradient text, zero hard offset shadows.
+- Zero Unicode emojis standing in for UI icons (`lucide-react` single-stroke icons only).
 - Zero login / profile / notification chrome in v1.
-- Horizontal scroll-snap (`snap-x snap-mandatory`) + subtle right-edge fade affordance on `<640px` mobile `HybridStageMap`; zero horizontal overflow on `body`.
+- Horizontal scroll-snap (`snap-x snap-mandatory`) + single-line stage sub-row (`w-[232px]`) + right-edge fade on `<640px` mobile `HybridStageMap`.
+- Full `@media (prefers-reduced-motion: reduce)` support on all orbital animations and transitions.

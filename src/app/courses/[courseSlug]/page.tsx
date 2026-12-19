@@ -44,62 +44,74 @@ export default async function CoursePage({ params }: CoursePageProps) {
   if (course.status === "coming_soon") {
     const suggested = getSuggestedRoadmapsForCourse(course);
     return (
-      <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)]">
+      <div className="flex min-h-screen flex-col bg-[var(--bg-paper)]">
         <SiteHeader
           center={
-            <span className="truncate text-xs text-[var(--ink-muted)]">
+            <span className="truncate font-mono-tech text-[11px] uppercase tracking-[0.04em] text-[var(--ink-inv-secondary)]">
               UNILAG · {course.name}
             </span>
           }
         />
-        <div className="border-b border-[var(--border-default)] bg-[var(--bg-band)]">
-          <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10 space-y-4">
+        <div className="focus-on-dark border-b border-[var(--rule-ink)] bg-[var(--bg-obsidian)] text-[var(--ink-inv)]">
+          <div className="mx-auto max-w-6xl space-y-5 px-4 py-10 sm:px-6 sm:py-12">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+              className="font-mono-tech inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.04em] text-[var(--ink-inv-secondary)] transition-colors hover:text-[var(--signal-mint)]"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               All UNILAG departments
             </Link>
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)]">
-              <Clock className="h-3.5 w-3.5 text-[var(--ink-muted)]" aria-hidden="true" />
-              Dedicated bridges queued
-            </div>
-            <h1 className="font-display text-balance text-2xl font-bold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-[34px]">
+
+            <h1 className="text-balance text-[30px] font-extrabold leading-[1.04] tracking-[-0.035em] text-[var(--ink-inv)] sm:text-[44px]">
               {course.name}
             </h1>
-            <p className="max-w-2xl text-sm leading-relaxed text-[var(--ink-secondary)]">
+            <p className="max-w-2xl text-[15px] leading-relaxed text-[var(--ink-inv-secondary)]">
               {course.summary} Dedicated UNILAG degree bridges for{" "}
-              {course.name} ({faculty?.name ?? "UNILAG"} · {course.degreeLabel}{" "}
-              · {course.durationYears} yrs) are queued next. Start with any of
-              these closely aligned live roadmaps right away:
+              {course.name} are queued next. Start with any of these closely
+              aligned live roadmaps right away.
             </p>
+
+            <div className="font-mono-tech flex flex-wrap divide-y divide-[var(--rule-dark)] border border-[var(--rule-dark)] bg-[var(--bg-obsidian-elev)] text-[11px] uppercase tracking-[0.04em] sm:inline-flex sm:divide-x sm:divide-y-0">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-2 text-[var(--signal-amber)]">
+                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                Dedicated bridges queued
+              </span>
+              <span className="px-3.5 py-2 text-[var(--ink-inv-secondary)]">
+                {faculty?.name ?? "UNILAG"}
+              </span>
+              <span className="px-3.5 py-2 text-[var(--ink-inv-secondary)]">
+                {course.degreeLabel} · {course.durationYears} yrs
+              </span>
+            </div>
           </div>
         </div>
 
-        <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:px-6 sm:py-10 space-y-4">
-          <h2 className="font-display text-lg font-semibold tracking-[-0.02em] text-[var(--ink-primary)]">
+        <main className="mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 py-10 sm:px-6 sm:py-12">
+          <h2 className="text-xl font-bold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-2xl">
             Live roadmaps you can start right now
           </h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid border-l border-t border-[var(--rule-ink)]/25 sm:grid-cols-2 lg:grid-cols-3">
             {suggested.map((roadmap) => (
               <Link
                 key={roadmap.id}
                 href={`/roadmaps/${roadmap.slug}`}
-                className="hover-nudge flex h-full flex-col justify-between rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 transition-colors duration-150 hover:border-[var(--accent-primary)]"
+                className="group hover-nudge flex h-full flex-col justify-between border-b border-r border-[var(--rule-ink)]/25 bg-[var(--bg-surface)] p-6 transition-colors duration-150 hover:bg-[var(--bg-white)]"
               >
-                <div className="space-y-3">
-                  <MarketBadges tags={roadmap.marketTags} />
-                  <h3 className="font-display text-base font-semibold leading-snug text-[var(--ink-primary)]">
+                <div className="space-y-3.5">
+                  <MarketBadges tags={roadmap.marketTags} variant="light" />
+                  <h3 className="text-lg font-bold leading-snug tracking-[-0.02em] text-[var(--ink-primary)] group-hover:text-[var(--signal-mint-ink)]">
                     {roadmap.title}
                   </h3>
                   <p className="text-xs leading-relaxed text-[var(--ink-secondary)]">
                     {roadmap.summary}
                   </p>
                 </div>
-                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-primary)]">
+                <span className="font-mono-tech mt-6 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-[var(--ink-primary)] group-hover:text-[var(--signal-mint-ink)]">
                   Open roadmap
-                  <ArrowRight className="hover-nudge-icon h-3.5 w-3.5" aria-hidden="true" />
+                  <ArrowRight
+                    className="hover-nudge-icon h-3.5 w-3.5"
+                    aria-hidden="true"
+                  />
                 </span>
               </Link>
             ))}
@@ -112,51 +124,52 @@ export default async function CoursePage({ params }: CoursePageProps) {
   const matches = getCareerMatchesForCourse(course.id);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)]">
+    <div className="flex min-h-screen flex-col bg-[var(--bg-paper)]">
       <SiteHeader
         center={
-          <span className="truncate text-xs text-[var(--ink-muted)]">
+          <span className="truncate font-mono-tech text-[11px] uppercase tracking-[0.04em] text-[var(--ink-inv-secondary)]">
             UNILAG · {course.name}
           </span>
         }
       />
 
-      <div className="border-b border-[var(--border-default)] bg-[var(--bg-band)]">
-        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10 space-y-4">
+      <div className="focus-on-dark border-b border-[var(--rule-ink)] bg-[var(--bg-obsidian)] text-[var(--ink-inv)]">
+        <div className="mx-auto max-w-6xl space-y-5 px-4 py-10 sm:px-6 sm:py-12">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+            className="font-mono-tech inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.04em] text-[var(--ink-inv-secondary)] transition-colors hover:text-[var(--signal-mint)]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             All UNILAG departments
           </Link>
 
-          <div className="max-w-3xl space-y-2.5">
-            <h1 className="font-display text-balance text-[28px] font-bold leading-[1.12] tracking-[-0.03em] text-[var(--ink-primary)] sm:text-[38px]">
+          <div className="max-w-3xl space-y-3">
+            <h1 className="text-balance text-[30px] font-extrabold leading-[1.04] tracking-[-0.035em] text-[var(--ink-inv)] sm:text-[44px]">
               {course.name}
             </h1>
-            <p className="text-[15px] leading-relaxed text-[var(--ink-secondary)]">
+            <p className="text-[15px] leading-relaxed text-[var(--ink-inv-secondary)]">
               {course.summary}
             </p>
-            <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
-              <span className="rounded-full bg-[var(--bg-surface)] px-2.5 py-1 font-medium text-[var(--ink-secondary)]">
-                {faculty?.name ?? "UNILAG"}
-              </span>
-              <span className="rounded-full bg-[var(--bg-surface)] px-2.5 py-1 font-medium text-[var(--ink-secondary)] tabular-nums">
-                {course.degreeLabel} · {course.durationYears} yrs UTME
-              </span>
-              <span className="rounded-full bg-[var(--status-done-soft)] px-2.5 py-1 font-semibold text-[var(--status-done)] tabular-nums">
-                {matches.length} career paths
-              </span>
-            </div>
+          </div>
+
+          <div className="font-mono-tech flex flex-wrap divide-y divide-[var(--rule-dark)] border border-[var(--rule-dark)] bg-[var(--bg-obsidian-elev)] text-[11px] uppercase tracking-[0.04em] sm:inline-flex sm:divide-x sm:divide-y-0">
+            <span className="px-3.5 py-2 text-[var(--ink-inv-secondary)]">
+              Faculty: {faculty?.name ?? "UNILAG"}
+            </span>
+            <span className="px-3.5 py-2 text-[var(--ink-inv-secondary)]">
+              {course.degreeLabel} · {course.durationYears} yrs UTME
+            </span>
+            <span className="px-3.5 py-2 font-semibold text-[var(--signal-mint)]">
+              {matches.length} career paths
+            </span>
           </div>
         </div>
       </div>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
         <Suspense
           fallback={
-            <div className="h-48 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)]" />
+            <div className="h-48 border border-[var(--rule-ink)]/25 bg-[var(--bg-surface)]" />
           }
         >
           <CareerMatchGrid

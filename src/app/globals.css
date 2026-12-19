@@ -1,75 +1,76 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #faf9f6;
-  --bg-surface: #ffffff;
-  --bg-band: #f3efe6;
-  --bg-subtle: #f3f2ee;
-  --bg-checked-row: #f4fbf7;
-  --bg-hero: #064e3b;
-  --bg-hero-deep: #053b2e;
-  --border-default: #e5e7eb;
-  --border-strong: #cbd5e1;
+  --bg-paper: #efece5;
+  --bg-surface: #f8f6f1;
+  --bg-white: #ffffff;
+  --bg-obsidian: #111312;
+  --bg-obsidian-elev: #181c1a;
+  --bg-checked-row: #effaf3;
 
-  --ink-primary: #0f172a;
-  --ink-secondary: #475569;
-  --ink-muted: #64748b;
-  --ink-on-hero: #faf8f4;
-  --ink-on-hero-muted: #d1fae5;
+  --rule-light: #d5d0c5;
+  --rule-ink: #111312;
+  --rule-dark: #272b29;
 
-  --accent-primary: #0f766e;
-  --accent-primary-hover: #115e59;
-  --accent-soft: #ecfdf5;
-  --accent-border: #99f6e4;
+  --ink-primary: #111312;
+  --ink-secondary: #3f4441;
+  --ink-muted: #646a66;
 
-  --status-done: #15803d;
-  --status-done-soft: #dcfce7;
-  --status-progress: #b45309;
-  --status-progress-dot: #d97706;
-  --status-progress-soft: #fef3c7;
+  --ink-inv: #f4f2ec;
+  --ink-inv-secondary: #a8afa9;
+  --ink-inv-muted: #88918c;
+
+  --signal-mint: #3ee88a;
+  --signal-mint-ink: #0b6b3a;
+  --signal-mint-soft: #e5f8ec;
+
+  --signal-amber: #f59e0b;
+  --signal-amber-ink: #b45309;
+  --signal-amber-soft: #fef3c7;
 
   --ease-out-ui: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @theme inline {
-  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
-  --font-display: var(--font-display), "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: var(--font-sans), "Schibsted Grotesk", system-ui, sans-serif;
+  --font-mono: var(--font-mono), "Azeret Mono", ui-monospace, monospace;
 }
 
 html {
-  background-color: var(--bg-canvas);
+  background-color: var(--bg-paper);
   color: var(--ink-primary);
 }
 
 body {
-  background-color: var(--bg-canvas);
+  background-color: var(--bg-paper);
   color: var(--ink-primary);
-  font-family: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  font-family: var(--font-sans), "Schibsted Grotesk", system-ui, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
-.font-display {
-  font-family: var(--font-display), "Bricolage Grotesque", system-ui, sans-serif;
-}
-
-.hero-surface {
-  background: linear-gradient(155deg, var(--bg-hero) 0%, var(--bg-hero-deep) 100%);
+.font-mono-tech {
+  font-family: var(--font-mono), "Azeret Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
 }
 
 ::selection {
-  background-color: #ccfbf1;
-  color: #0f172a;
+  background-color: #3ee88a;
+  color: #111312;
 }
 
 input,
 textarea {
-  caret-color: var(--accent-primary);
+  caret-color: var(--signal-mint-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-primary);
+  outline: 2px solid var(--signal-mint-ink);
   outline-offset: 2px;
+}
+
+.focus-on-dark :focus-visible {
+  outline-color: var(--signal-mint);
 }
 
 a {
@@ -77,18 +78,18 @@ a {
 }
 
 .bg-dot-grid {
-  background-color: #f6f4ee;
-  background-image: radial-gradient(#d2cdc3 1px, transparent 1px);
-  background-size: 18px 18px;
+  background-color: #e7e3da;
+  background-image: radial-gradient(#bdb7aa 1px, transparent 1px);
+  background-size: 16px 16px;
 }
 
 .map-scroll {
   scrollbar-width: thin;
-  scrollbar-color: #cbd5e1 transparent;
+  scrollbar-color: #111312 transparent;
 }
 
 .map-scroll::-webkit-scrollbar {
-  height: 6px;
+  height: 5px;
 }
 
 .map-scroll::-webkit-scrollbar-track {
@@ -96,30 +97,30 @@ a {
 }
 
 .map-scroll::-webkit-scrollbar-thumb {
-  background-color: #cbd5e1;
-  border-radius: 9999px;
+  background-color: #111312;
+  border-radius: 0;
 }
 
 .press-feedback {
   transition:
-    transform 150ms var(--ease-out-ui),
+    transform 140ms var(--ease-out-ui),
     background-color 150ms ease,
     border-color 150ms ease,
     color 150ms ease;
 }
 
 .press-feedback:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
 .progress-fill {
   transform-origin: left center;
-  transition: transform 200ms var(--ease-out-ui);
+  transition: transform 220ms var(--ease-out-ui);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .hover-nudge:hover .hover-nudge-icon {
-    transform: translateX(2px);
+    transform: translateX(3px);
   }
 }
 
@@ -127,7 +128,55 @@ a {
   transition: transform 160ms var(--ease-out-ui);
 }
 
+@keyframes atlas-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes atlas-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes signal-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.atlas-spin {
+  transform-origin: center;
+  animation: atlas-spin 48s linear infinite;
+}
+
+.atlas-spin-reverse {
+  transform-origin: center;
+  animation: atlas-spin-reverse 72s linear infinite;
+}
+
+.signal-pulse {
+  animation: signal-pulse 2.4s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .atlas-spin,
+  .atlas-spin-reverse,
+  .signal-pulse {
+    animation: none;
+  }
+
   .press-feedback,
   .progress-fill,
   .hover-nudge-icon {

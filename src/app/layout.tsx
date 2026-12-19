@@ -1,18 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Manrope } from "next/font/google";
+import { Azeret_Mono, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const manrope = Manrope({
+const schibsted = Schibsted_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-manrope",
+  variable: "--font-sans",
   display: "swap",
 });
 
-const bricolage = Bricolage_Grotesque({
+const azeretMono = Azeret_Mono({
   subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-display",
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -31,7 +29,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#064e3b",
+  themeColor: "#111312",
 };
 
 export default function RootLayout({
@@ -40,8 +38,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${manrope.variable} ${bricolage.variable}`}>
-      <body className="min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-primary)] antialiased">
+    <html lang="en" className={`${schibsted.variable} ${azeretMono.variable}`}>
+      <body className="min-h-screen bg-[var(--bg-paper)] text-[var(--ink-primary)] antialiased">
         {children}
       </body>
     </html>

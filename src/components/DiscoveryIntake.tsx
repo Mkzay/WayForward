@@ -11,6 +11,7 @@ import {
   type InterestId,
   type StageId,
 } from "@/data/types";
+import { AtlasCompass } from "./AtlasCompass";
 import { CatalogDirectory } from "./CatalogDirectory";
 import { LiveCourseCard } from "./LiveCourseCard";
 
@@ -70,7 +71,9 @@ export function DiscoveryIntake({
     const items: Array<{ course: Course; faculty: Faculty }> = [];
     for (const group of groups) {
       for (const course of group.courses) {
-        if (course.status === "live") items.push({ course, faculty: group.faculty });
+        if (course.status === "live") {
+          items.push({ course, faculty: group.faculty });
+        }
       }
     }
     return items;
@@ -96,57 +99,67 @@ export function DiscoveryIntake({
 
   return (
     <div>
-      {/* Deep forest-emerald hero band with anchored search & filters */}
-      <section className="hero-surface text-[var(--ink-on-hero)]">
+      {/* Warm paper editorial stage + architectural command rail */}
+      <section className="border-b border-[var(--rule-ink)] bg-[var(--bg-paper)]">
         <div className="mx-auto max-w-6xl px-4 pb-10 pt-10 sm:px-6 sm:pb-12 sm:pt-14">
-          <div className="max-w-2xl space-y-3">
-            <h1 className="font-display text-balance text-[30px] font-bold leading-[1.1] tracking-[-0.03em] sm:text-[42px]">
-              Turn your university degree into a clear career path
-            </h1>
-            <p className="text-[15px] leading-relaxed text-[var(--ink-on-hero-muted)] sm:text-base">
-              Built for Nigerian students, starting with UNILAG. Explore
-              realistic local and remote roles, statutory rules, and free skill
-              roadmaps — no account required.
-            </p>
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="min-w-0 space-y-5 lg:col-span-8">
+              <h1 className="text-balance text-[36px] font-extrabold leading-[0.98] tracking-[-0.04em] text-[var(--ink-primary)] sm:text-[52px] lg:text-[62px]">
+                Turn your university degree into a clear career path.
+              </h1>
+              <p className="max-w-xl text-[15px] leading-relaxed text-[var(--ink-secondary)] sm:text-base">
+                Built for Nigerian students, starting with UNILAG. Explore
+                realistic local and remote roles, statutory rules, and free
+                skill roadmaps — saved privately on your device.
+              </p>
+              <p className="font-mono-tech text-[11px] uppercase tracking-[0.04em] text-[var(--ink-muted)]">
+                UNILAG V1 // {liveCount} Live Tracks · {queuedCount} Queued ·
+                Zero Login
+              </p>
+            </div>
+            <div className="lg:col-span-4">
+              <AtlasCompass />
+            </div>
           </div>
 
-          <div className="mt-7 rounded-xl border border-[#0b664f]/30 bg-[var(--bg-surface)] p-4 text-[var(--ink-primary)] sm:mt-8 sm:p-5 space-y-4">
-            <div>
-              <label
-                htmlFor="course-search"
-                className="mb-1.5 block text-xs font-semibold text-[var(--ink-secondary)]"
-              >
+          {/* Sharp architectural command rail */}
+          <div className="mt-8 border border-[var(--rule-ink)] bg-[var(--bg-white)] sm:mt-10">
+            <div className="relative border-b border-[var(--rule-ink)]/20">
+              <label htmlFor="course-search" className="sr-only">
                 Find your UNILAG department or faculty
               </label>
-              <div className="relative">
-                <Search
-                  className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ink-muted)]"
-                  aria-hidden="true"
-                />
-                <input
-                  id="course-search"
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Try Human Kinetics, IRPM, Employment Relations, or Science..."
-                  className="w-full rounded-lg border border-[var(--border-default)] bg-[var(--bg-canvas)] py-2.5 pl-10 pr-10 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] transition-colors duration-150 focus:border-[var(--accent-primary)] focus:bg-[var(--bg-surface)] focus:outline-none"
-                />
+              <Search
+                className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ink-muted)]"
+                aria-hidden="true"
+              />
+              <input
+                id="course-search"
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search department or faculty (e.g. Human Kinetics, IRPM, Science)..."
+                className="w-full bg-transparent py-4 pl-11 pr-28 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none sm:text-[15px]"
+              />
+              <div className="absolute right-3 top-1/2 flex -translate-y-1/2 items-center gap-2">
                 {query ? (
                   <button
                     type="button"
                     onClick={() => setQuery("")}
                     aria-label="Clear search"
-                    className="press-feedback absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)] cursor-pointer"
+                    className="press-feedback inline-flex h-7 w-7 items-center justify-center border border-[var(--rule-light)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--rule-ink)] cursor-pointer"
                   >
-                    <X className="h-4 w-4" aria-hidden="true" />
+                    <X className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 ) : null}
+                <span className="font-mono-tech border border-[var(--rule-light)] bg-[var(--bg-paper)] px-2 py-1 text-[11px] uppercase tracking-[0.04em] text-[var(--ink-primary)]">
+                  {totalMatches} {totalMatches === 1 ? "dept" : "depts"}
+                </span>
               </div>
             </div>
 
-            <div className="grid gap-4 border-t border-[var(--border-default)] pt-4 md:grid-cols-2">
-              <div>
-                <p className="mb-2 text-xs font-medium text-[var(--ink-muted)]">
+            <div className="grid divide-y divide-[var(--rule-light)] bg-[var(--bg-surface)] md:grid-cols-2 md:divide-x md:divide-y-0">
+              <div className="p-4">
+                <p className="font-mono-tech mb-2.5 text-[11px] uppercase tracking-[0.04em] text-[var(--ink-muted)]">
                   Current stage (optional)
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -160,14 +173,16 @@ export function DiscoveryIntake({
                         onClick={() =>
                           setSelectedStage(active ? undefined : stageId)
                         }
-                        className={`press-feedback inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-medium cursor-pointer ${
+                        className={`press-feedback inline-flex items-center gap-1.5 border px-2.5 py-1.5 text-xs font-medium cursor-pointer ${
                           active
-                            ? "border-[var(--bg-hero)] bg-[var(--bg-hero)] text-white"
-                            : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+                            ? "border-[var(--bg-obsidian)] bg-[var(--bg-obsidian)] text-[var(--ink-inv)]"
+                            : "border-[var(--rule-light)] bg-[var(--bg-white)] text-[var(--ink-secondary)] hover:border-[var(--rule-ink)] hover:text-[var(--ink-primary)]"
                         }`}
                       >
                         {active ? (
-                          <Check className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
+                          <span className="inline-flex h-3 w-3 items-center justify-center bg-[var(--signal-mint)] text-[var(--bg-obsidian)]">
+                            <Check className="h-2.5 w-2.5" strokeWidth={3} aria-hidden="true" />
+                          </span>
                         ) : null}
                         {STAGE_LABELS[stageId]}
                       </button>
@@ -176,8 +191,8 @@ export function DiscoveryIntake({
                 </div>
               </div>
 
-              <div>
-                <p className="mb-2 text-xs font-medium text-[var(--ink-muted)]">
+              <div className="p-4">
+                <p className="font-mono-tech mb-2.5 text-[11px] uppercase tracking-[0.04em] text-[var(--ink-muted)]">
                   Interests to rank paths (optional)
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -189,14 +204,16 @@ export function DiscoveryIntake({
                         type="button"
                         aria-pressed={active}
                         onClick={() => toggleInterest(interestId)}
-                        className={`press-feedback inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-medium cursor-pointer ${
+                        className={`press-feedback inline-flex items-center gap-1.5 border px-2.5 py-1.5 text-xs font-medium cursor-pointer ${
                           active
-                            ? "border-[var(--accent-primary)] bg-[var(--accent-soft)] text-[var(--accent-primary)]"
-                            : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+                            ? "border-[var(--bg-obsidian)] bg-[var(--bg-obsidian)] text-[var(--ink-inv)]"
+                            : "border-[var(--rule-light)] bg-[var(--bg-white)] text-[var(--ink-secondary)] hover:border-[var(--rule-ink)] hover:text-[var(--ink-primary)]"
                         }`}
                       >
                         {active ? (
-                          <Check className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
+                          <span className="inline-flex h-3 w-3 items-center justify-center bg-[var(--signal-amber)] text-[var(--bg-obsidian)]">
+                            <Check className="h-2.5 w-2.5" strokeWidth={3} aria-hidden="true" />
+                          </span>
                         ) : null}
                         {INTEREST_LABELS[interestId]}
                       </button>
@@ -206,36 +223,30 @@ export function DiscoveryIntake({
               </div>
             </div>
           </div>
-
-          <p className="mt-4 text-xs text-[var(--ink-on-hero-muted)] tabular-nums">
-            Showing {totalMatches}{" "}
-            {totalMatches === 1 ? "department" : "departments"} · {liveCount}{" "}
-            live tracks, {queuedCount} queued · Progress saved on your device
-          </p>
         </div>
       </section>
 
       {trimmedQuery ? (
         <section
           aria-label="Search results"
-          className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12 space-y-6"
+          className="mx-auto max-w-6xl space-y-6 px-4 py-10 sm:px-6 sm:py-12"
         >
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-[var(--ink-primary)]">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--rule-ink)] pb-3">
+            <h2 className="text-xl font-bold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-2xl">
               Results for &ldquo;{trimmedQuery}&rdquo;
             </h2>
             <button
               type="button"
               onClick={() => setQuery("")}
-              className="text-xs font-medium text-[var(--accent-primary)] hover:underline cursor-pointer"
+              className="font-mono-tech text-[11px] uppercase tracking-[0.04em] text-[var(--signal-mint-ink)] hover:underline cursor-pointer"
             >
               Clear search
             </button>
           </div>
 
           {filteredGroups.length === 0 ? (
-            <div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-8 text-center">
-              <p className="text-sm font-medium text-[var(--ink-primary)]">
+            <div className="border border-[var(--rule-ink)] bg-[var(--bg-surface)] p-8 text-center">
+              <p className="text-sm font-semibold text-[var(--ink-primary)]">
                 No departments matched &ldquo;{trimmedQuery}&rdquo;
               </p>
               <p className="mt-1 text-sm text-[var(--ink-secondary)]">
@@ -244,42 +255,50 @@ export function DiscoveryIntake({
               </p>
             </div>
           ) : (
-            <div className="space-y-6">
+            <div className="space-y-8">
               {filteredGroups.map(({ faculty, courses }) => (
-                <div key={faculty.id} className="space-y-3">
-                  <h3 className="text-sm font-semibold text-[var(--ink-secondary)]">
+                <div key={faculty.id} className="space-y-2.5">
+                  <h3 className="font-mono-tech text-xs font-semibold uppercase tracking-[0.05em] text-[var(--ink-secondary)]">
                     {faculty.name}
                   </h3>
-                  <div className="grid gap-3 md:grid-cols-6">
+                  <div className="space-y-2">
                     {courses.map((course) =>
                       course.status === "live" ? (
-                        <LiveCourseCard
+                        <div
                           key={course.id}
-                          course={course}
-                          faculty={faculty}
-                          href={buildCourseHref(course.slug)}
-                          pathCount={pathCountByCourseId[course.id] ?? 0}
-                          careerPreviews={careerPreviewByCourseId[course.id] ?? []}
-                          featured
-                        />
+                          className="border border-[var(--rule-ink)] bg-[var(--bg-obsidian)]"
+                        >
+                          <LiveCourseCard
+                            course={course}
+                            faculty={faculty}
+                            href={buildCourseHref(course.slug)}
+                            pathCount={pathCountByCourseId[course.id] ?? 0}
+                            careerPreviews={
+                              careerPreviewByCourseId[course.id] ?? []
+                            }
+                          />
+                        </div>
                       ) : (
                         <Link
                           key={course.id}
                           href={buildCourseHref(course.slug)}
-                          className="hover-nudge flex items-center justify-between gap-3 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-3.5 transition-colors duration-150 hover:border-[var(--accent-primary)] md:col-span-3"
+                          className="hover-nudge flex items-center justify-between gap-3 border border-[var(--rule-ink)]/25 bg-[var(--bg-surface)] px-4 py-3.5 transition-colors duration-150 hover:border-[var(--rule-ink)] hover:bg-[var(--bg-white)]"
                         >
                           <div className="min-w-0">
                             <div className="text-sm font-semibold text-[var(--ink-primary)]">
                               {course.name}
                             </div>
-                            <div className="mt-0.5 text-xs text-[var(--ink-muted)] tabular-nums">
-                              {course.degreeLabel} · {course.durationYears} yrs ·
-                              Queued
+                            <div className="font-mono-tech mt-0.5 text-[11px] uppercase tracking-[0.03em] text-[var(--ink-muted)]">
+                              {course.degreeLabel} · {course.durationYears} yrs
+                              · Queued
                             </div>
                           </div>
-                          <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-[var(--ink-secondary)]">
+                          <span className="font-mono-tech inline-flex shrink-0 items-center gap-1.5 text-[11px] uppercase tracking-[0.04em] text-[var(--ink-primary)]">
                             Preview
-                            <ArrowRight className="hover-nudge-icon h-3.5 w-3.5" aria-hidden="true" />
+                            <ArrowRight
+                              className="hover-nudge-icon h-3.5 w-3.5"
+                              aria-hidden="true"
+                            />
                           </span>
                         </Link>
                       )
@@ -292,37 +311,40 @@ export function DiscoveryIntake({
         </section>
       ) : (
         <>
+          {/* Polarity flip: obsidian full-bleed track ledger */}
           <section
             aria-label="Live UNILAG career tracks"
-            className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 space-y-6"
+            className="focus-on-dark border-b border-[var(--rule-ink)] bg-[var(--bg-obsidian)] text-[var(--ink-inv)]"
           >
-            <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <h2 className="font-display text-2xl font-bold tracking-[-0.025em] text-[var(--ink-primary)]">
-                  Ready to explore now
-                </h2>
-                <p className="mt-1 text-sm text-[var(--ink-secondary)]">
-                  Five complete UNILAG tracks with verified Nigerian market
-                  notes, statutory rules, and free skill roadmaps.
-                </p>
+            <div className="mx-auto max-w-6xl px-4 pb-12 pt-12 sm:px-6 sm:pb-16 sm:pt-14">
+              <div className="flex flex-col gap-2 pb-6 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <h2 className="text-2xl font-bold tracking-[-0.03em] text-[var(--ink-inv)] sm:text-[32px]">
+                    Ready to explore now
+                  </h2>
+                  <p className="mt-1 max-w-xl text-sm text-[var(--ink-inv-secondary)]">
+                    Five complete UNILAG tracks with verified Nigerian market
+                    notes, statutory rules, and free skill roadmaps.
+                  </p>
+                </div>
+                <span className="font-mono-tech text-[11px] uppercase tracking-[0.05em] text-[var(--signal-mint)]">
+                  {String(liveCount).padStart(2, "0")} Live Departments
+                </span>
               </div>
-              <span className="text-xs font-medium text-[var(--ink-muted)] tabular-nums">
-                {liveCount} live departments
-              </span>
-            </div>
 
-            <div className="grid gap-4 md:grid-cols-6">
-              {liveCourses.map(({ course, faculty }, idx) => (
-                <LiveCourseCard
-                  key={course.id}
-                  course={course}
-                  faculty={faculty}
-                  href={buildCourseHref(course.slug)}
-                  pathCount={pathCountByCourseId[course.id] ?? 0}
-                  careerPreviews={careerPreviewByCourseId[course.id] ?? []}
-                  featured={idx < 2}
-                />
-              ))}
+              <div className="border-b border-[var(--rule-dark)]">
+                {liveCourses.map(({ course, faculty }, idx) => (
+                  <LiveCourseCard
+                    key={course.id}
+                    course={course}
+                    faculty={faculty}
+                    href={buildCourseHref(course.slug)}
+                    pathCount={pathCountByCourseId[course.id] ?? 0}
+                    careerPreviews={careerPreviewByCourseId[course.id] ?? []}
+                    index={idx + 1}
+                  />
+                ))}
+              </div>
             </div>
           </section>
 
