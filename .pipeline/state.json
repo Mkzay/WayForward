@@ -1,8 +1,8 @@
 {
-  "stage": "deploy",
+  "stage": "iterate",
   "override": false,
   "maxFileLines": 400,
-  "completedStages": ["intake", "research", "journey", "painpoints-action-plan", "stack", "flow", "design", "build", "qa"],
+  "completedStages": ["intake", "research", "journey", "painpoints-action-plan", "stack", "flow", "design", "build", "qa", "deploy"],
   "stack": {
     "frontend": "next.js",
     "language": "typescript",
@@ -22,6 +22,7 @@
     "repoMap": ".pipeline/repo-map.md",
     "flow": ".pipeline/04-flow.md",
     "design": ".pipeline/05-design-system.md",
-    "qa": ".pipeline/07-qa-report.md"
+    "qa": ".pipeline/07-qa-report.md",
+    "deploy": ".pipeline/08-launch-checklist.md"
   }
 }
