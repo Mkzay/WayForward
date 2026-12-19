@@ -1,10 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { Check, ExternalLink, RotateCcw } from "lucide-react";
+import {
+  Award,
+  BookOpen,
+  Check,
+  Compass,
+  ExternalLink,
+  GraduationCap,
+  RotateCcw,
+  Users,
+} from "lucide-react";
 import type {
   Course,
   CourseCareerBridge,
+  ResourceLink,
   RoadmapStage,
 } from "@/data/types";
 import type { StageProgress } from "@/lib/progress";
@@ -18,6 +28,39 @@ interface StageChecklistWorkspaceProps {
   hasAnyRoadmapProgress: boolean;
   onToggleSkill: (skillId: string) => void;
   onResetRoadmap: () => void;
+}
+
+function ResourceIcon({ type }: { type: ResourceLink["type"] }) {
+  if (type === "course") {
+    return (
+      <GraduationCap
+        className="h-4 w-4 shrink-0 text-[var(--accent-primary)]"
+        aria-hidden="true"
+      />
+    );
+  }
+  if (type === "cert") {
+    return (
+      <Award
+        className="h-4 w-4 shrink-0 text-[var(--status-progress)]"
+        aria-hidden="true"
+      />
+    );
+  }
+  if (type === "community") {
+    return (
+      <Users
+        className="h-4 w-4 shrink-0 text-[var(--accent-primary)]"
+        aria-hidden="true"
+      />
+    );
+  }
+  return (
+    <BookOpen
+      className="h-4 w-4 shrink-0 text-[var(--accent-primary)]"
+      aria-hidden="true"
+    />
+  );
 }
 
 export function StageChecklistWorkspace({
@@ -42,13 +85,13 @@ export function StageChecklistWorkspace({
       {/* Left column: Active Stage Checklist */}
       <section
         aria-label={`${stage.title} checklist`}
-        className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] lg:col-span-7"
+        className="overflow-hidden rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] lg:col-span-7"
       >
         <div className="border-b border-[var(--border-default)] px-5 py-4 space-y-3">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-lg font-semibold tracking-[-0.015em] text-[var(--ink-primary)]">
+            <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-[var(--ink-primary)]">
               {stage.title}
-              <span className="ml-2 text-sm font-normal text-[var(--ink-muted)]">
+              <span className="ml-2 font-sans text-sm font-normal text-[var(--ink-muted)]">
                 {stage.levelLabel}
               </span>
             </h2>
@@ -78,7 +121,13 @@ export function StageChecklistWorkspace({
             const noteId = `skill-note-${skill.id}`;
             return (
               <li key={skill.id}>
-                <label className="flex cursor-pointer items-start gap-3.5 px-5 py-4 transition-colors duration-150 hover:bg-[var(--bg-canvas)]">
+                <label
+                  className={`flex cursor-pointer items-start gap-3.5 px-5 py-4 transition-colors duration-150 ${
+                    checked
+                      ? "bg-[var(--bg-checked-row)]"
+                      : "hover:bg-[var(--bg-canvas)]"
+                  }`}
+                >
                   <span className="relative mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center">
                     <input
                       type="checkbox"
@@ -122,7 +171,7 @@ export function StageChecklistWorkspace({
           })}
         </ul>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-default)] px-5 py-3 text-xs text-[var(--ink-muted)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-default)] bg-[var(--bg-canvas)]/60 px-5 py-3 text-xs text-[var(--ink-muted)]">
           <span>Saved automatically on this device</span>
           {hasAnyRoadmapProgress ? (
             confirmingReset ? (
@@ -161,8 +210,8 @@ export function StageChecklistWorkspace({
 
       {/* Right column: Nigeria & Remote Context + Free Resources */}
       <aside className="space-y-4 lg:col-span-5">
-        <div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 space-y-3">
-          <h3 className="text-base font-semibold tracking-[-0.01em] text-[var(--ink-primary)]">
+        <div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 space-y-3.5">
+          <h3 className="font-display text-base font-semibold tracking-[-0.015em] text-[var(--ink-primary)]">
             Nigeria &amp; Remote Context
           </h3>
           <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
@@ -170,11 +219,17 @@ export function StageChecklistWorkspace({
           </p>
 
           {bridgeCourse && bridge ? (
-            <div className="border-t border-[var(--border-default)] pt-3 text-xs leading-relaxed text-[var(--ink-secondary)]">
-              <span className="font-semibold text-[var(--accent-primary)]">
-                From {bridgeCourse.name}:{" "}
-              </span>
-              {bridge.degreeAngle}
+            <div className="flex items-start gap-2.5 rounded-lg bg-[var(--accent-soft)] px-3.5 py-3 text-xs leading-relaxed text-[var(--ink-secondary)]">
+              <Compass
+                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-primary)]"
+                aria-hidden="true"
+              />
+              <div>
+                <span className="font-semibold text-[var(--accent-primary)]">
+                  From {bridgeCourse.name}:{" "}
+                </span>
+                {bridge.degreeAngle}
+              </div>
             </div>
           ) : null}
 
@@ -182,7 +237,7 @@ export function StageChecklistWorkspace({
             {stage.marketHighlights.map((highlight) => (
               <span
                 key={highlight}
-                className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-xs font-medium text-[var(--accent-primary)]"
+                className="rounded-full bg-[var(--bg-band)] px-2.5 py-1 text-xs font-medium text-[var(--ink-primary)]"
               >
                 {highlight}
               </span>
@@ -191,7 +246,7 @@ export function StageChecklistWorkspace({
         </div>
 
         <div className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 space-y-3">
-          <h3 className="text-base font-semibold tracking-[-0.01em] text-[var(--ink-primary)]">
+          <h3 className="font-display text-base font-semibold tracking-[-0.015em] text-[var(--ink-primary)]">
             Free Resources
           </h3>
           <ul className="divide-y divide-[var(--border-default)]">
@@ -201,21 +256,30 @@ export function StageChecklistWorkspace({
                   href={resource.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between gap-3 py-2.5 text-sm transition-colors hover:text-[var(--accent-primary)]"
+                  className="group flex items-center justify-between gap-3 py-3 text-sm transition-colors duration-150 hover:text-[var(--accent-primary)]"
                 >
-                  <div className="flex min-w-0 items-center gap-2">
-                    <span className="break-words font-medium text-[var(--ink-primary)] group-hover:text-[var(--accent-primary)]">
-                      {resource.title}
-                    </span>
-                    <span
-                      className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${
-                        resource.cost === "free"
-                          ? "bg-[var(--status-done-soft)] text-[var(--status-done)]"
-                          : "bg-[var(--status-progress-soft)] text-[var(--status-progress)]"
-                      }`}
-                    >
-                      {resource.cost === "free" ? "Free" : "Low-cost"}
-                    </span>
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <ResourceIcon type={resource.type} />
+                    <div className="min-w-0">
+                      <div className="break-words font-medium leading-snug text-[var(--ink-primary)] group-hover:text-[var(--accent-primary)]">
+                        {resource.title}
+                      </div>
+                      <div className="mt-0.5 flex items-center gap-1.5 text-xs">
+                        <span className="capitalize text-[var(--ink-muted)]">
+                          {resource.type}
+                        </span>
+                        <span aria-hidden="true" className="text-[var(--border-strong)]">·</span>
+                        <span
+                          className={
+                            resource.cost === "free"
+                              ? "font-semibold text-[var(--status-done)]"
+                              : "font-semibold text-[var(--status-progress)]"
+                          }
+                        >
+                          {resource.cost === "free" ? "Free" : "Low-cost"}
+                        </span>
+                      </div>
+                    </div>
                   </div>
                   <ExternalLink
                     className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)] group-hover:text-[var(--accent-primary)]"

@@ -3,13 +3,19 @@
 :root {
   --bg-canvas: #faf9f6;
   --bg-surface: #ffffff;
+  --bg-band: #f3efe6;
   --bg-subtle: #f3f2ee;
+  --bg-checked-row: #f4fbf7;
+  --bg-hero: #064e3b;
+  --bg-hero-deep: #053b2e;
   --border-default: #e5e7eb;
   --border-strong: #cbd5e1;
 
   --ink-primary: #0f172a;
   --ink-secondary: #475569;
   --ink-muted: #64748b;
+  --ink-on-hero: #faf8f4;
+  --ink-on-hero-muted: #d1fae5;
 
   --accent-primary: #0f766e;
   --accent-primary-hover: #115e59;
@@ -27,6 +33,7 @@
 
 @theme inline {
   --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --font-display: var(--font-display), "Bricolage Grotesque", system-ui, sans-serif;
 }
 
 html {
@@ -40,6 +47,14 @@ body {
   font-family: var(--font-manrope), "Manrope", system-ui, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display), "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+.hero-surface {
+  background: linear-gradient(155deg, var(--bg-hero) 0%, var(--bg-hero-deep) 100%);
 }
 
 ::selection {
@@ -62,8 +77,8 @@ a {
 }
 
 .bg-dot-grid {
-  background-color: #f6f5f0;
-  background-image: radial-gradient(#d6d3cd 1px, transparent 1px);
+  background-color: #f6f4ee;
+  background-image: radial-gradient(#d2cdc3 1px, transparent 1px);
   background-size: 18px 18px;
 }
 

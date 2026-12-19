@@ -13,7 +13,7 @@ export function SiteHeader({ center, right }: SiteHeaderProps) {
         <div className="flex min-w-0 items-center gap-4">
           <Link
             href="/"
-            className="inline-flex shrink-0 items-center gap-2 text-[15px] font-bold tracking-[-0.02em] text-[var(--ink-primary)] transition-opacity hover:opacity-85"
+            className="font-display inline-flex shrink-0 items-center gap-2 text-[17px] font-bold tracking-[-0.025em] text-[var(--ink-primary)] transition-opacity hover:opacity-85"
           >
             <svg
               width="22"

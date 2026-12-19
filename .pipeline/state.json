@@ -23,6 +23,7 @@
     "flow": ".pipeline/04-flow.md",
     "design": ".pipeline/05-design-system.md",
     "qa": ".pipeline/07-qa-report.md",
-    "deploy": ".pipeline/08-launch-checklist.md"
+    "deploy": ".pipeline/08-launch-checklist.md",
+    "iteration01": ".pipeline/09-iterations/2026-12-19.md"
   }
 }

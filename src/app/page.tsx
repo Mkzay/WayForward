@@ -1,35 +1,40 @@
 import { SiteHeader } from "@/components/SiteHeader";
 import { DiscoveryIntake } from "@/components/DiscoveryIntake";
 import { BRIDGES } from "@/data/bridges/unilag";
-import { listFacultiesWithCourses } from "@/lib/catalog";
+import {
+  getCareerMatchesForCourse,
+  listFacultiesWithCourses,
+} from "@/lib/catalog";
 
 export default function HomePage() {
   const groups = listFacultiesWithCourses();
   const pathCountByCourseId: Record<string, number> = {};
+  const careerPreviewByCourseId: Record<string, string[]> = {};
+
   for (const bridge of BRIDGES) {
     pathCountByCourseId[bridge.courseId] =
       (pathCountByCourseId[bridge.courseId] ?? 0) + 1;
+  }
+
+  for (const group of groups) {
+    for (const course of group.courses) {
+      if (course.status === "live") {
+        careerPreviewByCourseId[course.id] = getCareerMatchesForCourse(
+          course.id
+        ).map((m) => m.roadmap.title);
+      }
+    }
   }
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)]">
       <SiteHeader />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6 sm:py-14">
-        <div className="max-w-2xl mb-8">
-          <h1 className="text-balance text-[28px] font-bold leading-[1.15] tracking-[-0.025em] text-[var(--ink-primary)] sm:text-[36px]">
-            Turn your university degree into a clear career path
-          </h1>
-          <p className="mt-3 text-[15px] leading-relaxed text-[var(--ink-secondary)]">
-            Built for Nigerian university students, starting with UNILAG. Pick
-            your course to explore realistic local and remote career tracks,
-            statutory rules, and free skill roadmaps — no account required.
-          </p>
-        </div>
-
+      <main className="flex-1">
         <DiscoveryIntake
           groups={groups}
           pathCountByCourseId={pathCountByCourseId}
+          careerPreviewByCourseId={careerPreviewByCourseId}
         />
       </main>
 

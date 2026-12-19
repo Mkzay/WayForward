@@ -11,13 +11,19 @@
 ```css
 --bg-canvas: #FAF9F6;          /* Warm off-white page ground */
 --bg-surface: #FFFFFF;         /* Crisp card & header surface */
+--bg-band: #F3EFE6;            /* Warm stone tonal section band */
 --bg-subtle: #F3F2EE;          /* Quiet neutral chip / hover surface */
+--bg-checked-row: #F4FBF7;     /* Soft mint tint for completed checklist rows */
+--bg-hero: #064E3B;            /* Deep forest-emerald hero band (Home / only) */
+--bg-hero-deep: #053B2E;       /* Deep forest gradient floor */
 --border-default: #E5E7EB;     /* Single-pixel hairline elevation */
 --border-strong: #CBD5E1;      /* Dashed optional branches & focus tracks */
 
 --ink-primary: #0F172A;        /* Deep slate headings & active text */
 --ink-secondary: #475569;      /* Body copy (>= 4.5:1 on white/canvas) */
 --ink-muted: #64748B;          /* Metadata & helper labels */
+--ink-on-hero: #FAF8F4;        /* Crisp warm ivory text on deep emerald */
+--ink-on-hero-muted: #D1FAE5;  /* Soft mint secondary text on deep emerald */
 
 --accent-primary: #0F766E;     /* Forest-teal brand, active border, primary CTA */
 --accent-primary-hover: #115E59;
@@ -32,7 +38,8 @@
 ```
 
 ## 2. Typography & Scale
-- **Font:** `Manrope` (`weights: ["400", "500", "600", "700"]`) loaded once via `next/font/google` in `src/app/layout.tsx` (`--font-manrope`).
+- **Display Font:** `Bricolage Grotesque` (`weights: ["600", "700"]`) via `next/font/google` (`--font-display`, class `.font-display`) for wordmark, H1/H2 headings, and rank indices.
+- **Body / UI Font:** `Manrope` (`weights: ["400", "500", "600", "700"]`) loaded once via `next/font/google` in `src/app/layout.tsx` (`--font-manrope`).
 - **Display / Page H1:** `1.75rem–2.25rem` (`28px–36px`), `font-semibold`/`font-bold`, `tracking-[-0.025em]`, `leading-[1.15]`, `text-balance`.
 - **Section H2:** `1.125rem–1.25rem`, `font-semibold`, `tracking-[-0.015em]`.
 - **Body:** `0.9375rem` (`15px`) / `0.875rem` (`14px`) compact rows, `leading-relaxed`, measure constrained to `65–72ch`.

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, Sparkles } from "lucide-react";
 import {
   INTEREST_LABELS,
   STAGE_LABELS,
@@ -118,7 +118,7 @@ export function CareerMatchGrid({
             Filter or rank by interest
           </p>
           {initialStage ? (
-            <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-xs font-medium text-[var(--accent-primary)]">
+            <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-primary)]">
               Starting at {STAGE_LABELS[initialStage]}
             </span>
           ) : null}
@@ -132,12 +132,15 @@ export function CareerMatchGrid({
                 type="button"
                 aria-pressed={active}
                 onClick={() => toggleInterest(interestId)}
-                className={`press-feedback rounded-full border px-3 py-1.5 text-xs font-medium cursor-pointer ${
+                className={`press-feedback inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-medium cursor-pointer ${
                   active
                     ? "border-[var(--accent-primary)] bg-[var(--accent-soft)] text-[var(--accent-primary)]"
                     : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
                 }`}
               >
+                {active ? (
+                  <Check className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
+                ) : null}
                 {INTEREST_LABELS[interestId]}
               </button>
             );
@@ -146,20 +149,26 @@ export function CareerMatchGrid({
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
-        {rankedMatches.map(({ roadmap, bridge, matchCount }) => {
+        {rankedMatches.map(({ roadmap, bridge, matchCount }, idx) => {
           const saved = progressMap[roadmap.id];
           const hasProgress = saved && saved.completed > 0;
+          const rankLabel = String(idx + 1).padStart(2, "0");
           return (
             <Link
               key={roadmap.id}
               href={buildRoadmapHref(roadmap.slug)}
-              className="hover-nudge flex h-full flex-col justify-between rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 transition-colors duration-150 hover:border-[var(--accent-primary)]"
+              className="hover-nudge flex h-full flex-col justify-between rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 transition-colors duration-150 hover:border-[var(--accent-primary)] sm:p-6"
             >
-              <div className="space-y-3">
+              <div className="space-y-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <MarketBadges tags={roadmap.marketTags} />
+                  <div className="flex items-center gap-2.5">
+                    <span className="font-display text-sm font-bold text-[var(--accent-primary)] tabular-nums">
+                      {rankLabel}
+                    </span>
+                    <MarketBadges tags={roadmap.marketTags} />
+                  </div>
                   {matchCount >= 1 ? (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-xs font-medium text-[var(--accent-primary)]">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-primary)]">
                       <Sparkles className="h-3 w-3" aria-hidden="true" />
                       Matches your interests
                     </span>
@@ -167,7 +176,7 @@ export function CareerMatchGrid({
                 </div>
 
                 <div>
-                  <h2 className="text-lg font-semibold leading-snug tracking-[-0.015em] text-[var(--ink-primary)]">
+                  <h2 className="font-display text-xl font-semibold leading-snug tracking-[-0.02em] text-[var(--ink-primary)]">
                     {roadmap.title}
                   </h2>
                   <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
@@ -175,7 +184,7 @@ export function CareerMatchGrid({
                   </p>
                 </div>
 
-                <div className="rounded-lg bg-[var(--bg-canvas)] px-3.5 py-3 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                <div className="rounded-lg bg-[var(--bg-band)]/70 px-3.5 py-3 text-xs leading-relaxed text-[var(--ink-secondary)]">
                   <span className="font-semibold text-[var(--ink-primary)]">
                     Degree bridge:{" "}
                   </span>
@@ -183,25 +192,34 @@ export function CareerMatchGrid({
                 </div>
               </div>
 
-              <div className="mt-5 flex items-center justify-between border-t border-[var(--border-default)] pt-3.5 text-xs">
+              <div className="mt-5 space-y-2.5 border-t border-[var(--border-default)] pt-3.5">
                 {hasProgress ? (
-                  <span className="inline-flex items-center gap-1.5 font-medium text-[var(--status-done)] tabular-nums">
-                    <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    {saved.completed}/{saved.total} skills done ({saved.percent}
-                    %)
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-subtle)]">
+                    <div
+                      className="progress-fill h-full w-full rounded-full bg-[var(--status-done)]"
+                      style={{ transform: `scaleX(${saved.percent / 100})` }}
+                    />
+                  </div>
+                ) : null}
+                <div className="flex items-center justify-between text-xs">
+                  {hasProgress ? (
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--status-done)] tabular-nums">
+                      <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      {saved.completed}/{saved.total} skills done ({saved.percent}%)
+                    </span>
+                  ) : (
+                    <span className="text-[var(--ink-muted)] tabular-nums">
+                      4 stages · Free resources
+                    </span>
+                  )}
+                  <span className="inline-flex items-center gap-1 font-semibold text-[var(--accent-primary)]">
+                    Open roadmap
+                    <ArrowRight
+                      className="hover-nudge-icon h-3.5 w-3.5"
+                      aria-hidden="true"
+                    />
                   </span>
-                ) : (
-                  <span className="text-[var(--ink-muted)] tabular-nums">
-                    4 stages · Start locally
-                  </span>
-                )}
-                <span className="inline-flex items-center gap-1 font-semibold text-[var(--accent-primary)]">
-                  Open roadmap
-                  <ArrowRight
-                    className="hover-nudge-icon h-3.5 w-3.5"
-                    aria-hidden="true"
-                  />
-                </span>
+                </div>
               </div>
             </Link>
           );
